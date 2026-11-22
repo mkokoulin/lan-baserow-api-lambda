@@ -23,6 +23,16 @@ class BaserowSupportComplaintMapperTest {
     }
 
     @Test
+    @DisplayName("новый вопросный topic код → маппится на русский лейбл Baserow")
+    void knownQuestionTopic_mapsToRussianLabel() {
+        var cmd = new CreateSupportComplaintCommand("Ivan", "+79161234567", "ivan", "meetingRoom", null, "comment");
+
+        var req = mapper.toBaserowRequest(cmd);
+
+        assertEquals("Переговорная комната", req.topic());
+    }
+
+    @Test
     @DisplayName("нераспознанный topic код → не пересылается в Baserow как есть, используется 'Другое'")
     void unknownTopic_fallsBackInsteadOfForwardingRawValue() {
         var cmd = new CreateSupportComplaintCommand("Ivan", "+79161234567", "ivan", "not-a-real-topic", null, "comment");

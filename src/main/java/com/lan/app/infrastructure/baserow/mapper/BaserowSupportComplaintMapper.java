@@ -20,14 +20,17 @@ public class BaserowSupportComplaintMapper {
 
     // Maps topic code (from the website) to the Russian label used as the
     // Baserow single-select option value.
-    private static final Map<String, String> TOPIC_LABELS = Map.of(
-        "wifi",        "Wi-Fi и интернет",
-        "equipment",   "Оборудование и техника",
-        "cleanliness", "Чистота и порядок",
-        "staff",       "Персонал и сервис",
-        "billing",     "Оплата и биллинг",
-        "events",      "Мероприятия и регистрация",
-        "other",       "Другое"
+    private static final Map<String, String> TOPIC_LABELS = Map.ofEntries(
+        Map.entry("wifi",        "Wi-Fi и интернет"),
+        Map.entry("equipment",   "Оборудование и техника"),
+        Map.entry("cleanliness", "Чистота и порядок"),
+        Map.entry("staff",       "Персонал и сервис"),
+        Map.entry("billing",     "Оплата и биллинг"),
+        Map.entry("events",      "Мероприятия и регистрация"),
+        Map.entry("tariffs",     "Вопрос по тарифам"),
+        Map.entry("meetingRoom", "Переговорная комната"),
+        Map.entry("coworking",   "Вопрос о коворкинге"),
+        Map.entry("other",       "Другое")
     );
 
     public SupportComplaint toDomain(BaserowSupportComplaintRow row, String topic) {
