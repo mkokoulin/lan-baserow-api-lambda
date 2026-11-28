@@ -550,7 +550,7 @@ public class BaserowEventNotificationRepository extends RetryingBaserowRepositor
         log.infof("recordGuestAction: eventNotification=%d guest=%d registration=%d action=%s",
             notificationRowId, guestRowId, registrationRowId, action);
         try {
-            var existing = execute(() ->
+            var existing = executeIdempotent(() ->
                 resultClient.findByNotificationAndGuestRaw(notificationResultsTableId, notificationRowId, guestRowId)
             ).results();
 
@@ -570,7 +570,7 @@ public class BaserowEventNotificationRepository extends RetryingBaserowRepositor
                     ));
                     return null;
                 });
-                existing = execute(() ->
+                existing = executeIdempotent(() ->
                     resultClient.findByNotificationAndGuestRaw(notificationResultsTableId, notificationRowId, guestRowId)
                 ).results();
             }
@@ -582,7 +582,9 @@ public class BaserowEventNotificationRepository extends RetryingBaserowRepositor
             }
 
             for (BaserowEventNotificationResultRow row : existing) {
-                execute(() -> resultClient.updateAction(
+                // PATCH sets the action field to an absolute value, so re-sending it after a
+                // timeout can't double-apply or duplicate anything — safe to retry once.
+                executeIdempotent(() -> resultClient.updateAction(
                     notificationResultsTableId, row.id(), new UpdateNotificationResultActionRequest(action)
                 ));
             }
